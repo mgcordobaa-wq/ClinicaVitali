@@ -1,0 +1,9 @@
+{
+  "nombre": "Luis Vega Ruiz",
+  "cedula_profesional": "DEMO-001",
+  "especialidad": "Medicina general",
+  "telefono": "2000-0102",
+  "correo": "luis@example.test",
+  "horario_consulta": "Lunes a viernes, 08:00 a 16:00",
+  "estado": "Activo"
+}

@@ -1,0 +1,283 @@
+{
+  "info": {
+    "name": "Clínica Médica Vitali",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{usuario}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{clave}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000/api"
+    },
+    {
+      "key": "usuario",
+      "value": "recepcion"
+    },
+    {
+      "key": "clave",
+      "value": ""
+    },
+    {
+      "key": "pacienteId",
+      "value": "1"
+    },
+    {
+      "key": "medicoId",
+      "value": "1"
+    },
+    {
+      "key": "citaId",
+      "value": "1"
+    },
+    {
+      "key": "cedula",
+      "value": "001000111"
+    }
+  ],
+  "item": [
+    {
+      "name": "Pacientes",
+      "item": [
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pacientes",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ana Solís Mora\",\n  \"cedula\": \"001000111\",\n  \"fecha_nacimiento\": \"1999-05-12\",\n  \"genero\": \"Femenino\",\n  \"direccion\": \"Ciudad Quesada\",\n  \"telefono\": \"2000-0101\",\n  \"correo\": \"ana@example.test\",\n  \"estado_clinico\": \"En seguimiento\",\n  \"fecha_registro\": \"2026-12-08\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const ficha = pm.response.json();",
+                  "  pm.collectionVariables.set(\"pacienteId\", ficha.id);",
+                  "  pm.collectionVariables.set(\"cedula\", ficha.cedula);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pacientes"
+          }
+        },
+        {
+          "name": "Buscar por cédula",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pacientes/cedula/{{cedula}}"
+          }
+        },
+        {
+          "name": "Consultar por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pacientes/{{pacienteId}}"
+          }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pacientes/{{pacienteId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccion\": \"San José\",\n  \"nombre\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/pacientes/{{pacienteId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Médicos",
+      "item": [
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/medicos",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis Vega Ruiz\",\n  \"cedula_profesional\": \"DEMO-001\",\n  \"especialidad\": \"Medicina general\",\n  \"telefono\": \"2000-0102\",\n  \"correo\": \"luis@example.test\",\n  \"horario_consulta\": \"Lunes a viernes, 08:00 a 16:00\",\n  \"estado\": \"Activo\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const ficha = pm.response.json();",
+                  "  pm.collectionVariables.set(\"medicoId\", ficha.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/medicos"
+          }
+        },
+        {
+          "name": "Consultar por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/medicos/{{medicoId}}"
+          }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/medicos/{{medicoId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"2000-0123\",\n  \"especialidad\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/medicos/{{medicoId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Citas",
+      "item": [
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/citas",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_paciente\": {{pacienteId}},\n  \"id_medico\": {{medicoId}},\n  \"fecha\": \"2026-12-09\",\n  \"hora\": \"09:30\",\n  \"especialidad\": \"Medicina general\",\n  \"estado\": \"Pendiente\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const ficha = pm.response.json();",
+                  "  pm.collectionVariables.set(\"citaId\", ficha.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/citas"
+          }
+        },
+        {
+          "name": "Consultar por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/citas/{{citaId}}"
+          }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/citas/{{citaId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Confirmada\",\n  \"hora\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/citas/{{citaId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

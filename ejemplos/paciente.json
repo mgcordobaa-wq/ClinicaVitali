@@ -1,0 +1,11 @@
+{
+  "nombre": "Ana Solís Mora",
+  "cedula": "001000111",
+  "fecha_nacimiento": "1999-05-12",
+  "genero": "Femenino",
+  "direccion": "Ciudad Quesada",
+  "telefono": "2000-0101",
+  "correo": "ana@example.test",
+  "estado_clinico": "En seguimiento",
+  "fecha_registro": "2026-12-08"
+}
