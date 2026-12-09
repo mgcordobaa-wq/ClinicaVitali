@@ -1,0 +1,7 @@
+datos/clinica.json
+datos/*.tmp
+.env
+node_modules/
+
+mysql-public_key.pem
+*.log
